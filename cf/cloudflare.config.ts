@@ -1,11 +1,12 @@
 import { bindings, defineConfig } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
 	worker: {
 		name: "deploy-form-test-cf",
 		compatibilityDate: "2026-11-10",
 		entrypoint,
-		env: { ADMIN_PASSWORD: bindings.secret() },
+		// Left out of real deploys, as Syncette does, so that a deploy without it does not fail.
+		env: { ADMIN_PASSWORD: mode !== "production" && bindings.secret() },
 	},
-});
+}));
