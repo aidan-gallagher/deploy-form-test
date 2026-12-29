@@ -13,7 +13,7 @@
 	"cloudflare": {
 		"bindings": {
 			"ADMIN_PASSWORD": {
-				"description": "Choose a password for your server, at least 12 characters."
+				"description": "Choose a password for your server."
 			}
 		}
 	}
